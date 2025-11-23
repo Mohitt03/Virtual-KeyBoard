@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Keyboard</title>
+    <style>
+        body {
+            /* background: #1e1e1e; */
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .keyboard {
+            display: grid;
+            gap: 8px;
+            padding: 20px;
+            background: #111;
+            border-radius: 12px;
+        }
+
+        /* Row sizes matching layout */
+        .row {
+            display: flex;
+            gap: 8px;
+            height: 70px;
+        }
+
+        .key {
+            background: #3b4a4d;
+            color: white;
+            padding: 16px;
+            min-width: 40px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 16px;
+            /* transition: transform 0.1s ease, background 0.1s ease; */
+        }
+
+        .transistion {
+            /* transition: transform 0.1s ease, background 0.1s ease; */
+            transform: scale(0.92);
+            background: #50676b;
+        }
+
+        .transistionRm {
+            transform: scale(1);
+            background: #3b4a4d;
+
+        }
+
+        .Caps {
+            background: #5a29ff;
+        }
+
+        .Space {
+            flex: 1;
+        }
+
+        .Shift {
+            width: 100px;
+        }
+
+        .aostrophe {
+            min-width: 14px;
+        }
+
+        .center-box {
+            width: 200px;
+            padding: 12px 20px;
+            border: 2px solid #444;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .textA {
+            padding-bottom: 100px;
+            width: 600px;
+            height: 100px;
+        }
+
+        #textarea {
+            width: 600px;
+            height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- <div class="center-box">
+        <input type="text" value="">
+    </div> -->
+
+    <div class="textA">
+        <textarea name="Write Here " id="textarea"></textarea>
+
+    </div>
+
+
+
+
+
+    <div class="keyboard">
+        <div class="row">
+            <div class="key key-Backquote">`</div>
+            <div class="key key-Digit1">1</div>
+            <div class="key key-Digit2">2</div>
+            <div class="key key-Digit3">3</div>
+            <div class="key key-Digit4">4</div>
+            <div class="key key-Digit5">5</div>
+            <div class="key key-Digit6">6</div>
+            <div class="key key-Digit7">7</div>
+            <div class="key key-Digit8">8</div>
+            <div class="key key-Digit9">9</div>
+            <div class="key key-Digit0">0</div>
+            <div class="key key-Minus">-</div>
+            <div class="key key-Equal">=</div>
+            <div class="key key-Backspace">Backspace</div>
+        </div>
+
+        <div class="row">
+            <div class="key key-Tab">Tab</div>
+            <div class="key key-KeyQ">Q</div>
+            <div class="key key-KeyW">W</div>
+            <div class="key key-KeyE">E</div>
+            <div class="key key-KeyR">R</div>
+            <div class="key key-KeyT">T</div>
+            <div class="key key-KeyY">Y</div>
+            <div class="key key-KeyU">U</div>
+            <div class="key key-KeyI">I</div>
+            <div class="key key-KeyO">O</div>
+            <div class="key key-KeyP">P</div>
+            <div class="key key-BracketLeft">{<br>[</div>
+            <div class="key key-BracketRight">}<br>]</div>
+            <div class="key key-Backslash">\</div>
+        </div>
+
+        <div class="row">
+            <div class="key key-CapsLock Caps">Caps Lock</div>
+            <div class="key key-KeyA">A</div>
+            <div class="key key-KeyS">S</div>
+            <div class="key key-KeyD">D</div>
+            <div class="key key-KeyF">F</div>
+            <div class="key key-KeyG">G</div>
+            <div class="key key-KeyH">H</div>
+            <div class="key key-KeyJ">J</div>
+            <div class="key key-KeyK">K</div>
+            <div class="key key-KeyL">L</div>
+            <div class="key key-Semicolon">;</div>
+            <div class="key key-Quote">'</div>
+            <div class="key key-Enter">Enter</div>
+        </div>
+
+        <div class="row">
+            <div class="key key-ShiftLeft">Shift</div>
+            <div class="key key-KeyZ">Z</div>
+            <div class="key key-KeyX">X</div>
+            <div class="key key-KeyC">C</div>
+            <div class="key key-KeyV">V</div>
+            <div class="key key-KeyB">B</div>
+            <div class="key key-KeyN">N</div>
+            <div class="key key-KeyM">M</div>
+            <div class="key key-Comma">,</div>
+            <div class="key key-Period">.</div>
+            <div class="key key-Slash">/</div>
+            <div class="key key-ShiftRight">Shift</div>
+        </div>
+
+        <div class="row">
+            <div class="key key-ControlLeft">Ctrl</div>
+            <div class="key key-AltLeft">Alt</div>
+            <div class="key key-Space Space"></div>
+            <div class="key key-ControlRight">Ctrl</div>
+            <div class="key key-AltRight">Alt</div>
+        </div>
+    </div>
+
+
+    <script>
+        // document.querySelectorAll('.key').forEach(key => {
+        //     key.addEventListener('click', () => {
+        //         key.style.transform = 'scale(0.92)';
+        //         key.style.background = '#50676b';
+        //         setTimeout(() => {
+        //             key.style.transform = '';
+        //             key.style.background = key.classList.contains('caps') ? '#5a29ff' : '#3b4a4d';
+        //         }, 150);
+        //     });
+        // });
+        // console.log(document.getElementsByClassName('-'));
+        // let text = [""]
+
+
+
+        document.addEventListener("keydown", (event) => {
+            // console.log(event.key);
+            // console.log(event.code);
+            if (event.code === "AltRight") {
+                let a = document.querySelector(".key-AltRight")
+                console.log(a);
+
+                a.classList.add("transistion")
+
+                setTimeout(() => {
+                    a.classList.remove("transistion")
+
+                }, 300)
+            }
+            if (event.code !== "AltRight") {
+                const keys = document.querySelectorAll((`.key-${event.code}`))
+                keys.forEach((key) => {
+
+                    key.classList.add("transistion")
+                    setTimeout(() => {
+                        key.classList.remove("transistion")
+
+                    }, 300)
+                })
+            }
+
+
+
+        });
+
+
+
+
+    </script>
+</body>
+
+</html>
